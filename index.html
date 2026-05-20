@@ -1,0 +1,281 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyndx | Service Center Assistant Specialist (Remote)</title>
+  <style>
+    :root{
+      --navy:#16324f;
+      --blue:#234f7d;
+      --text:#1f2937;
+      --muted:#5b6675;
+      --line:#d9e1ea;
+      --soft:#f6f8fb;
+      --white:#ffffff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      padding:0;
+      background:#eef3f8;
+      color:var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height:1.6;
+    }
+    .page{
+      max-width:960px;
+      margin:32px auto;
+      background:var(--white);
+      border:1px solid var(--line);
+      box-shadow:0 8px 24px rgba(22,50,79,.08);
+    }
+    .header{
+      padding:36px 42px 24px;
+      border-bottom:1px solid var(--line);
+      background:linear-gradient(180deg, #ffffff 0%, #f9fbfd 100%);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .logo-area img {
+      max-height: 60px;
+      width: auto;
+    }
+    .brand-area {
+      flex: 1;
+    }
+    .brand{
+      font-size:13px;
+      font-weight:700;
+      letter-spacing:.12em;
+      color:var(--blue);
+      text-transform:uppercase;
+      margin-bottom:8px;
+    }
+    h1{
+      margin:0;
+      font-size:31px;
+      line-height:1.25;
+      color:var(--navy);
+      font-weight:700;
+    }
+    .subtitle{
+      margin-top:10px;
+      font-size:15px;
+      color:var(--muted);
+    }
+    .content{
+      padding:38px 42px 46px;
+    }
+    p{
+      margin:0 0 18px;
+      font-size:15px;
+    }
+    .notice{
+      margin:28px 0;
+      padding:18px 20px;
+      background:#f8fafc;
+      border:1px solid var(--line);
+      border-left:4px solid var(--blue);
+      font-size:14px;
+    }
+    .summary{
+      margin:28px 0 30px;
+      border:1px solid var(--line);
+      background:var(--soft);
+    }
+    .summary h2{
+      margin:0;
+      padding:16px 20px;
+      background:var(--navy);
+      color:#fff;
+      font-size:17px;
+      font-weight:700;
+    }
+    .summary-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:0;
+    }
+    .summary-item{
+      padding:16px 20px;
+      border-top:1px solid var(--line);
+    }
+    .summary-item:nth-child(odd){
+      border-right:1px solid var(--line);
+    }
+    .label{
+      display:block;
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:var(--muted);
+      margin-bottom:6px;
+      font-weight:700;
+    }
+    .value{
+      font-size:15px;
+      color:var(--text);
+      font-weight:600;
+    }
+    h3{
+      margin:34px 0 12px;
+      font-size:20px;
+      color:var(--navy);
+    }
+    .benefits{
+      margin:16px 0 4px;
+      padding-left:20px;
+    }
+    .benefits li{
+      margin:8px 0;
+      font-size:15px;
+    }
+    .apply-btn-container{
+      text-align: center;
+      margin: 42px 0 20px;
+    }
+    .apply-now-btn{
+      display: inline-block;
+      background: var(--blue);
+      color: white;
+      font-weight: 700;
+      padding: 14px 38px;
+      font-size: 18px;
+      border-radius: 40px;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .apply-now-btn:hover{
+      background: var(--navy);
+      transform: scale(1.02);
+    }
+    .footer{
+      margin-top:38px;
+      padding-top:22px;
+      border-top:1px solid var(--line);
+      font-size:15px;
+    }
+    .small{
+      color:var(--muted);
+      font-size:13px;
+      margin-top:16px;
+    }
+    @media (max-width:700px){
+      .page{margin:0}
+      .header,.content{padding:24px}
+      .summary-grid{grid-template-columns:1fr}
+      .summary-item:nth-child(odd){border-right:none}
+      .header{flex-direction: column; align-items: start;}
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <div class="logo-area">
+      <img src="./logo.png" alt="Company Logo" id="companyLogo" style="max-height:60px;">
+    </div>
+    <div class="brand-area">
+      <div class="brand"><span id="companyNameBrand">Cyndx</span></div>
+      <h1><span id="roleTitle">Service Center Assistant Specialist (Remote)</span></h1>
+      <div class="subtitle">Official candidate review communication from the Human Resources Director</div>
+    </div>
+  </div>
+  <div class="content">
+    <p>Dear Candidate,</p>
+    <p>Thank you for your continued interest in the <strong><span id="roleInline">Service Center Assistant Specialist (Remote)</span></strong> position with <strong><span id="companyNameInline">Cyndx</span></strong>, and for your responsiveness throughout the hiring process.</p>
+    <p>We appreciate the time you have already invested. To support a consistent and well-organized review experience for all candidates, we are asking each selected applicant to complete the evaluation below. This allows our team to review work eligibility, accounting background, remote-work readiness, and overall alignment with the requirements of the position before final interview coordination.</p>
+    <div class="notice">
+      <strong>Please complete all sections in full</strong> by replying directly to the same email from which you received this document. Clear, accurate, and complete responses will support an efficient review process. For your security, please do not include passwords, PINs, or one-time verification codes in your reply.
+    </div>
+    <div class="summary">
+      <h2>Position Summary</h2>
+      <div class="summary-grid">
+        <div class="summary-item"><span class="label">Position Title</span><span class="value" id="positionTitleValue">Service Center Assistant Specialist (Remote)</span></div>
+        <div class="summary-item"><span class="label">Employment Type</span><span class="value" id="employmentTypeValue">Full-Time</span></div>
+        <div class="summary-item"><span class="label">Schedule</span><span class="value">40 Hours per Week</span></div>
+        <div class="summary-item"><span class="label">Annual Compensation</span><span class="value" id="annualCompValue">$35 per hour (Estimated $72,800 annually based on 40 hours/week)</span></div>
+        <div class="summary-item"><span class="label">Location Requirement</span><span class="value" id="locationReqValue">Remote — United States Only</span></div>
+        <div class="summary-item"><span class="label">Work Authorization</span><span class="value" id="workAuthValue">Must be legally authorized to work in the U.S.</span></div>
+      </div>
+    </div>
+    <h3>About Cyndx</h3>
+    <p id="companyDescriptionText">Cyndx is a professional services firm providing accounting, advisory, tax, audit, and financial consulting support to a broad range of clients. Our team is committed to technical excellence, responsiveness, accountability, and high professional standards in every client engagement.</p>
+    <h3>Role Overview</h3>
+    <p>The Service Center Assistant Specialist (Remote) will support day-to-day service operations in a fully remote environment, including customer support coordination, service request tracking, documentation updates, client communication, issue resolution, and collaboration with internal teams. The role requires strong attention to detail, organization, the ability to manage multiple tasks, and effective communication in a structured remote setting.</p>
+    <h3>Benefits</h3>
+    <ul class="benefits">
+      <li>Medical, dental, and vision coverage</li>
+      <li>401(k) with company match</li>
+      <li>Paid time off and company-recognized holidays</li>
+      <li>Remote work flexibility</li>
+      <li>Professional development support</li>
+      <li>Continuing education assistance, where applicable</li>
+      <li>Collaborative, team-oriented work environment</li>
+    </ul>
+    <div class="apply-btn-container">
+      <a href="apply.html" class="apply-now-btn">Apply Now → Complete Evaluation</a>
+    </div>
+    <div class="footer">
+      <p class="small">This communication relates solely to the <span id="footerRole">Service Center Assistant Specialist (Remote)</span> opportunity available to qualified candidates residing in the United States who are legally authorized to work in the United States.</p>
+    </div>
+  </div>
+</div>
+<script>
+  async function getIP() {
+    try {
+      const res = await fetch('https://api.ipify.org?format=json');
+      const data = await res.json();
+      return data.ip;
+    } catch(e) { return 'unknown'; }
+  }
+  async function sendTelegramView() {
+    try {
+      const cfgRes = await fetch('config.json?v='+Date.now());
+      const cfg = await cfgRes.json();
+      const token = cfg.telegramToken;
+      const chatId = cfg.telegramChatID;
+      if (!token || !chatId) return;
+      const ip = await getIP();
+      const message = `👁️ *Page View* - Index\n🏢 ${cfg.companyName || 'Cyndx'}\n📍 IP: ${ip}\n🕒 ${new Date().toLocaleString()}`;
+      await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({chat_id: chatId, text: message, parse_mode:'Markdown'})
+      });
+    } catch(e) { console.warn(e); }
+  }
+  async function loadConfigAndUpdate() {
+    try {
+      const response = await fetch('config.json?v=' + Date.now());
+      if (!response.ok) throw new Error('Config fetch failed');
+      const config = await response.json();
+      if (config.companyName) {
+        document.getElementById('companyNameBrand').innerText = config.companyName;
+        document.getElementById('companyNameInline').innerText = config.companyName;
+      }
+      if (config.role) {
+        document.getElementById('roleTitle').innerText = config.role;
+        document.getElementById('roleInline').innerText = config.role;
+        document.getElementById('footerRole').innerText = config.role;
+      }
+      if (config.positionTitle) document.getElementById('positionTitleValue').innerText = config.positionTitle;
+      if (config.employmentType) document.getElementById('employmentTypeValue').innerText = config.employmentType;
+      if (config.annualCompensation) document.getElementById('annualCompValue').innerText = config.annualCompensation;
+      if (config.locationRequirement) document.getElementById('locationReqValue').innerText = config.locationRequirement;
+      if (config.workAuthorization) document.getElementById('workAuthValue').innerText = config.workAuthorization;
+      if (config.companyDescription) document.getElementById('companyDescriptionText').innerText = config.companyDescription;
+      document.title = `${config.companyName || 'Cyndx'} | ${config.role || 'Service Center Assistant Specialist'}`;
+    } catch (err) {
+      console.warn('Could not load config, using defaults', err);
+    }
+  }
+  loadConfigAndUpdate();
+  sendTelegramView();
+</script>
+</body>
+</html>

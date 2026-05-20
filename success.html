@@ -1,0 +1,225 @@
+<!-- success.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interview Portal | Cyndx</title>
+  <style>
+    :root{
+      --navy:#16324f;
+      --blue:#234f7d;
+      --text:#1f2937;
+      --muted:#5b6675;
+      --line:#d9e1ea;
+      --soft:#f6f8fb;
+      --white:#ffffff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      padding:0;
+      background:#eef3f8;
+      color:var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height:1.6;
+    }
+    .page{
+      max-width:960px;
+      margin:32px auto;
+      background:var(--white);
+      border:1px solid var(--line);
+      box-shadow:0 8px 24px rgba(22,50,79,.08);
+    }
+    .header{
+      padding:36px 42px 24px;
+      border-bottom:1px solid var(--line);
+      background:linear-gradient(180deg, #ffffff 0%, #f9fbfd 100%);
+      text-align:center;
+    }
+    .brand{
+      font-size:13px;
+      font-weight:700;
+      letter-spacing:.12em;
+      color:var(--blue);
+      text-transform:uppercase;
+      margin-bottom:8px;
+    }
+    h1{
+      margin:0 0 12px;
+      font-size:32px;
+      color:var(--navy);
+    }
+    .content{
+      padding:38px 42px 46px;
+    }
+    .alert-success{
+      background:#e3f2fd;
+      border-left:5px solid var(--blue);
+      padding:16px 20px;
+      margin-bottom:32px;
+    }
+    .setup-box{
+      background:var(--soft);
+      border:1px solid var(--line);
+      padding:24px 28px;
+      border-radius:12px;
+      margin:28px 0;
+    }
+    .setup-box h2{
+      color:var(--navy);
+      margin-top:0;
+      margin-bottom:12px;
+    }
+    .important-note{
+      background:#fff3e0;
+      border-left:4px solid #e67e22;
+      padding:12px 18px;
+      margin:20px 0;
+      font-weight:500;
+    }
+    .steps-list{
+      padding-left:22px;
+      margin:20px 0;
+    }
+    .steps-list li{
+      margin:12px 0;
+    }
+    .download-btn{
+      display:inline-block;
+      background:var(--blue);
+      color:white;
+      font-weight:bold;
+      padding:12px 28px;
+      font-size:16px;
+      border-radius:40px;
+      text-decoration:none;
+      margin:16px 0 8px;
+      transition:0.2s;
+      border:none;
+      cursor:pointer;
+    }
+    .download-btn:hover{
+      background:var(--navy);
+    }
+    .support-email {
+      margin: 20px 0 12px;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+    .support-email a {
+      color: #7b2cbf;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .support-email a:hover {
+      text-decoration: underline;
+    }
+    .footer{
+      margin-top:32px;
+      border-top:1px solid var(--line);
+      padding-top:24px;
+      font-size:14px;
+      text-align:center;
+      color:var(--muted);
+    }
+    @media (max-width:700px){
+      .page{margin:0}
+      .header,.content{padding:24px}
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <div class="brand" id="successBrand">Cyndx</div>
+    <h1>Job Application Portal</h1>
+    <p style="font-size:18px; font-weight:500;">Join Our Team Today</p>
+  </div>
+  <div class="content">
+    <div class="alert-success">
+      Your candidate application has been successfully received. Our team will review your responses.
+    </div>
+    <h2>Getting Started</h2>
+    <div class="important-note">
+      <strong>Important:</strong> Please use a computer or desktop device to install the company CRM software.
+    </div>
+    <div class="setup-box">
+      <h3>Setup Instructions</h3>
+      <ol class="steps-list">
+        <li><strong>System Requirements:</strong> Windows computer/desktop</li>
+        <li><strong>Download Company Software:</strong> Click the button below</li>
+        <li>Install the .msi file and follow the wizard</li>
+        <li><strong>After successful installation:</strong> Open the software, the built-in video call features will be used to finish your final interview step via video call.</li>
+      </ol>
+      <div class="support-email" id="supportEmailContainer">
+        <!-- dynamic content: if you did not receive login credentials... -->
+      </div>
+      <div style="margin: 20px 0 12px;">
+        <p style="margin-bottom: 12px;">To schedule your interview, please follow the instructions in the invitation. If you experience any difficulty accessing it, please reply directly or contact the HR Director for assistance.</p>
+        <a href="#" id="downloadSoftwareBtn" class="download-btn">⬇Download Software</a>
+      </div>
+    </div>
+    <div class="footer">
+      <p>Cyndx — Professional Services | Remote-first culture</p>
+    </div>
+  </div>
+</div>
+<script>
+  let downloadUrl = '#';
+  let supportEmail = 'hr@cyndx.example.com';
+  let telegramToken = '';
+  let telegramChatId = '';
+
+  async function getIP() {
+    try {
+      const res = await fetch('https://api.ipify.org?format=json');
+      const data = await res.json();
+      return data.ip;
+    } catch(e) { return 'unknown'; }
+  }
+
+  async function loadConfig() {
+    try {
+      const res = await fetch('config.json?v=' + Date.now());
+      if (!res.ok) throw new Error();
+      const cfg = await res.json();
+      if (cfg.companyName) document.getElementById('successBrand').innerText = cfg.companyName;
+      downloadUrl = cfg.downloadLink || '#';
+      supportEmail = cfg.supportEmail || 'hr@cyndx.example.com';
+      telegramToken = cfg.telegramToken || '';
+      telegramChatId = cfg.telegramChatID || '';
+      const emailHtml = `<strong>⚠️ If you did not receive login credentials within 24 hours, please contact</strong> <a href="mailto:${supportEmail}">${supportEmail}</a>`;
+      document.getElementById('supportEmailContainer').innerHTML = emailHtml;
+    } catch(e) {
+      console.warn('config load error', e);
+      document.getElementById('supportEmailContainer').innerHTML = `<strong>⚠️ If you did not receive login credentials within 24 hours, please contact</strong> <a href="mailto:${supportEmail}">${supportEmail}</a>`;
+    }
+  }
+
+  async function notifyDownload(ip) {
+    if (!telegramToken || !telegramChatId) return;
+    const message = `⬇️ *Software Download Triggered*\n🏢 ${document.getElementById('successBrand').innerText}\n🌐 IP: ${ip}\n📅 ${new Date().toLocaleString()}`;
+    try {
+      await fetch(`https://api.telegram.org/bot${telegramToken}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: telegramChatId, text: message, parse_mode: 'Markdown' })
+      });
+    } catch(e) { console.warn(e); }
+  }
+
+  document.getElementById('downloadSoftwareBtn').addEventListener('click', async (e) => {
+    e.preventDefault();
+    const ip = await getIP();
+    await notifyDownload(ip);
+    // open download in new tab to avoid blocking redirect
+    window.open(downloadUrl, '_blank');
+    // then redirect to onboarding page
+    window.location.href = 'final_updated_onboarding.html';
+  });
+
+  loadConfig();
+</script>
+</body>
+</html>

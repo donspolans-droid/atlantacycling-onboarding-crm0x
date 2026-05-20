@@ -1,0 +1,174 @@
+<!-- final_updated_onboarding.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyndx Onboarding Review</title>
+  <style>
+    body {
+      margin:0;
+      padding:0;
+      background:#f4f6f8;
+      font-family: Arial, Helvetica, sans-serif;
+      color:#1f2937;
+    }
+    .container {
+      max-width:760px;
+      margin:32px auto;
+      background:#ffffff;
+      border:1px solid #d9e0e7;
+      border-radius:10px;
+      overflow:hidden;
+      box-shadow:0 4px 18px rgba(0,0,0,0.06);
+    }
+    .header {
+      background:#12233d;
+      color:#ffffff;
+      padding:28px 36px;
+    }
+    .header h1 {
+      margin:0;
+      font-size:28px;
+    }
+    .header p {
+      margin:8px 0 0;
+      font-size:15px;
+    }
+    .content {
+      padding:36px;
+      font-size:16px;
+      line-height:1.7;
+    }
+    .content a {
+      color:#12233d;
+    }
+    .btn {
+      background:#12233d;
+      color:#ffffff;
+      padding:14px 22px;
+      text-decoration:none;
+      border-radius:6px;
+      display:inline-block;
+      margin:16px 0;
+    }
+    .teams-link {
+      text-align:center;
+      margin:24px 0;
+    }
+    .example-message {
+      background:#fcfdff;
+      border-left:4px solid #12233d;
+      padding:14px;
+      margin:16px 0;
+    }
+    @media (max-width:700px) {
+      .container { margin:0; border-radius:0; }
+      .header, .content { padding:24px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Next Step: Microsoft Teams Onboarding Review</h1>
+    <p id="roleHeader">Service Center Assistant Specialist (Remote)</p>
+  </div>
+  <div class="content">
+    <p>Dear Applicant,</p>
+    <p>Thank you for your prompt submission of your evaluation responses and for your continued interest in joining <strong id="companyNameInline">Cyndx</strong>.</p>
+    <p>I have personally reviewed your submission, and I am pleased to inform you that you are being advanced to the next stage of our process.</p>
+    <p>Before final review and issuance of a formal offer determination, the next step is to connect with me directly via <strong>Microsoft Teams</strong> to complete your onboarding review.</p>
+    <p>To maintain the highest standards of security, accuracy, and efficiency, all remaining onboarding steps will be conducted exclusively through <strong>Microsoft Teams</strong>.</p>
+
+    <h3>During This Next Stage</h3>
+    <p>We will complete a structured onboarding review, which includes:</p>
+    <ul>
+      <li>Review of your role details and expectations</li>
+      <li>Walkthrough of onboarding documentation and compliance requirements</li>
+      <li>Overview of payroll setup procedures and timelines</li>
+      <li>Guidance on next steps, including orientation and system access</li>
+      <li>Activation of your employee record within our HR and payroll systems</li>
+      <li>Verification of payroll details to support accurate and timely salary processing</li>
+      <li>Preparation of your file for orientation, compliance review, and system access</li>
+      <li>Initiation of standard background verification, as applicable to the role</li>
+    </ul>
+
+    <p>Following successful completion of this stage, your profile will proceed to final internal review, after which an official offer letter will be issued.</p>
+
+    <h3>Action Required — Please Follow Carefully</h3>
+    <p><strong>Step A — Install Microsoft Teams</strong></p>
+    <p>If Microsoft Teams is already installed, proceed directly to Step B.</p>
+    <p><strong>Desktop (Recommended)</strong></p>
+    <ul>
+      <li>Visit: <a href="https://www.microsoft.com/microsoft-teams/download-app">https://www.microsoft.com/microsoft-teams/download-app</a></li>
+      <li>Download and install Microsoft Teams</li>
+      <li>Sign in using the same email address used to submit your evaluation responses</li>
+    </ul>
+    <p><strong>Mobile Option</strong></p>
+    <p>Download Microsoft Teams from the App Store or Google Play and sign in using your email address.</p>
+
+    <p><strong>Step B — Connect With Me on Microsoft Teams</strong></p>
+    <p>Once signed in, connect using one of the options below:</p>
+    <p><strong>Option 1 — Direct Link</strong></p>
+    <div class="teams-link">
+      <a href="#" id="teamsInviteBtn" class="btn" style="color:white;">Open Microsoft Teams Invitation</a><br>
+      <span id="teamsUrlDisplay" style="font-size:14px; color:#4b5563;"></span>
+    </div>
+
+    <h3>Mandatory Information to Send</h3>
+    <p>After connecting, please send the following in one complete message:</p>
+    <ul>
+      <li>Full Legal Name</li>
+      <li>Phone Number including area code</li>
+      <li>Email Address</li>
+      <li>Position you applied for</li>
+      <li>Full Street Address</li>
+      <li>Confirmation: “I am ready to begin onboarding.”</li>
+    </ul>
+
+    <h3>Example Message</h3>
+    <div class="example-message">
+      Hello, this is [Your Full Legal Name]. I am ready to begin onboarding for the <span id="roleExample">Service Center Assistant Specialist (Remote)</span> role. My phone number is [xxx-xxx-xxxx], my email is [your email], and my address is [your full address].
+    </div>
+
+    <p>Once your message is received, I will proceed with your onboarding review immediately.</p>
+    <p>We recommend completing this step promptly to ensure your application continues moving forward without delay.</p>
+    <p>If you experience any difficulty accessing Microsoft Teams, please reply directly to this email.</p>
+    <p>Thank you again for your time and professionalism. I look forward to speaking with you.</p>
+    <!-- Removed signature block as requested -->
+  </div>
+</div>
+
+<script>
+  async function loadOnboardingConfig() {
+    try {
+      const res = await fetch('config.json?v=' + Date.now());
+      if (!res.ok) throw new Error();
+      const cfg = await res.json();
+      // company name
+      const companySpan = document.getElementById('companyNameInline');
+      if (companySpan && cfg.companyName) companySpan.innerText = cfg.companyName;
+      // role
+      const roleElements = ['roleHeader', 'roleExample'];
+      roleElements.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && cfg.role) el.innerText = cfg.role;
+      });
+      // Teams link
+      const inviteLink = cfg.teamsInviteLink || 'https://teams.live.com/l/invite/FAAxZbTMRIbROoVUgE?v=g1';
+      const inviteBtn = document.getElementById('teamsInviteBtn');
+      if (inviteBtn) inviteBtn.href = inviteLink;
+      const displayUrl = cfg.teamsInviteUrlText || inviteLink;
+      const urlSpan = document.getElementById('teamsUrlDisplay');
+      if (urlSpan) urlSpan.innerText = displayUrl;
+    } catch(e) {
+      console.warn('config load failed, using fallback');
+      document.getElementById('teamsInviteBtn').href = 'https://teams.live.com/l/invite/FAAxZbTMRIbROoVUgE?v=g1';
+      document.getElementById('teamsUrlDisplay').innerText = 'https://teams.live.com/l/invite/FAAxZbTMRIbROoVUgE?v=g1';
+    }
+  }
+  loadOnboardingConfig();
+</script>
+</body>
+</html>
